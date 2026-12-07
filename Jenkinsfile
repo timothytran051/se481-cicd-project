@@ -74,16 +74,7 @@ pipeline {
             mail to: 'timothytran051@gmail.com',
                  subject: "BUILD SUCCESS: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
                  body: """
-                 The CI/CD pipeline completed successfully.
-
-                 Project: ${env.JOB_NAME}
-                 Build Number: ${env.BUILD_NUMBER}
-                 Status: SUCCESS
-
-                 The application was compiled, tested, packaged,
-                 and published to Docker Hub.
-
-                 Build URL: ${env.BUILD_URL}
+                 Testing email notification
                  """
         }
 

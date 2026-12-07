@@ -2,9 +2,7 @@ public class Main {
     public static void main(String[] args) {
         TaskManager manager = new TaskManager();
 
-        manager.addTask("Complete SE 481 project");
-        manager.addTask("Configure Jenkins");
-        manager.addTask("Deploy Docker container");
+        manager.addTask("task1");
 
         manager.completeTask(0);
 
