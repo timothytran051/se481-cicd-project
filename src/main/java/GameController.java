@@ -25,7 +25,7 @@ public class GameController {
 
 	public void run(){
 	    //Send welcome message
-	    System.out.println("#Welcome to Lunar Lander");
+	    System.out.println("#Welcome to Lunar Lander - Version 1.1");
 	    
 	    try{
 	      //Begin reading from System input
