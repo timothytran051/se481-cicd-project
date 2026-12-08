@@ -6,7 +6,7 @@ pipeline {
     }
 
     environment {
-        DOCKER_IMAGE = 'timothytran051/se481-task-manager'
+        DOCKER_IMAGE = 'timothytran051/se481-lunar-lander'
     }
 
     triggers {
@@ -34,7 +34,7 @@ pipeline {
         stage('Package') {
             steps {
                 sh 'mvn package -DskipTests'
-                archiveArtifacts artifacts: 'target/task-manager-1.0.0.jar'
+                archiveArtifacts artifacts: 'target/lunar-lander-1.0.0.jar'
             }
         }
 
@@ -46,7 +46,11 @@ pipeline {
 
         stage('Test Docker Container') {
             steps {
-                sh 'docker run --rm $DOCKER_IMAGE:latest'
+                sh '''
+                    output=$(printf '%s\\n' 20 -1 | docker run --rm -i "$DOCKER_IMAGE:latest")
+                    printf '%s\\n' "$output"
+                    printf '%s\\n' "$output" | grep -F 'Final spacecraft state (JSON):'
+                '''
             }
         }
 
@@ -69,12 +73,13 @@ pipeline {
             }
         }
     }
+
     post {
         success {
             mail to: 'timothytran051@gmail.com',
                  subject: "BUILD SUCCESS: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
                  body: """
-                 Testing email notification
+                 Test CICD Pipeline
                  """
         }
 
@@ -82,15 +87,7 @@ pipeline {
             mail to: 'timothytran051@gmail.com',
                  subject: "BUILD FAILURE: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
                  body: """
-                 The CI/CD pipeline encountered a failure.
-
-                 Project: ${env.JOB_NAME}
-                 Build Number: ${env.BUILD_NUMBER}
-                 Status: FAILURE
-
-                 Check the Jenkins console output for details.
-
-                 Build URL: ${env.BUILD_URL}
+                 Test CICD Pipeline
                  """
         }
     }
